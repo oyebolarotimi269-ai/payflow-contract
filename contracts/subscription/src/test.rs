@@ -65,7 +65,20 @@ fn world_with_fee_delay(min_fee_delay: u32) -> World<'static> {
     let registry_id = env.register(payflow_plan_registry::PlanRegistry, (admin.clone(),));
     let registry = payflow_plan_registry::PlanRegistryClient::new(&env, &registry_id);
 
-    let vault_id = env.register(Vault, (admin.clone(), 10_000u32, 17_280u32));
+    let vault_id = {
+        let recovery_addresses: soroban_sdk::Vec<Address> = soroban_sdk::Vec::new(&env);
+        env.register(
+            Vault,
+            (
+                admin.clone(),
+                10_000u32,
+                17_280u32,
+                recovery_addresses,
+                0u32,
+                0u64,
+            ),
+        )
+    };
     let vault = RealVaultClient::new(&env, &vault_id);
 
     let sub_id = env.register(
@@ -2325,7 +2338,20 @@ fn zero_fee_pays_merchant_in_full() {
 
     let registry_id = env.register(PlanRegistry, (admin.clone(),));
     let registry = RegistryClient::new(&env, &registry_id);
-    let vault_id = env.register(Vault, (admin.clone(), 10_000u32, 17_280u32));
+    let vault_id = {
+        let recovery_addresses: soroban_sdk::Vec<Address> = soroban_sdk::Vec::new(&env);
+        env.register(
+            Vault,
+            (
+                admin.clone(),
+                10_000u32,
+                17_280u32,
+                recovery_addresses,
+                0u32,
+                0u64,
+            ),
+        )
+    };
     let vault = RealVaultClient::new(&env, &vault_id);
     let sub_id = env.register(
         Subscription,
@@ -3796,7 +3822,20 @@ fn fee_paid_to_address() {
 
     let registry_id = env.register(PlanRegistry, (admin.clone(),));
     let registry = RegistryClient::new(&env, &registry_id);
-    let vault_id = env.register(Vault, (admin.clone(), 10_000u32, 17_280u32));
+    let vault_id = {
+        let recovery_addresses: soroban_sdk::Vec<Address> = soroban_sdk::Vec::new(&env);
+        env.register(
+            Vault,
+            (
+                admin.clone(),
+                10_000u32,
+                17_280u32,
+                recovery_addresses,
+                0u32,
+                0u64,
+            ),
+        )
+    };
     let vault = RealVaultClient::new(&env, &vault_id);
     vault.set_subscription(&Address::generate(&env));
 
@@ -4635,7 +4674,20 @@ fn fee_to_contract_address_receives_the_fee() {
     let token_client = TokenClient::new(&env, &token);
     let minter = StellarAssetClient::new(&env, &token);
 
-    let vault_id = env.register(Vault, (admin.clone(), 10_000u32, 17_280u32));
+    let vault_id = {
+        let recovery_addresses: soroban_sdk::Vec<Address> = soroban_sdk::Vec::new(&env);
+        env.register(
+            Vault,
+            (
+                admin.clone(),
+                10_000u32,
+                17_280u32,
+                recovery_addresses,
+                0u32,
+                0u64,
+            ),
+        )
+    };
     let vault = RealVaultClient::new(&env, &vault_id);
 
     // fee_to = the registry contract address (a contract, not an account).
@@ -4769,7 +4821,20 @@ fn failing_token_world() -> FailingTokenWorld<'static> {
     let registry_id = env.register(PlanRegistry, (admin.clone(),));
     let registry = RegistryClient::new(&env, &registry_id);
 
-    let vault_id = env.register(Vault, (admin.clone(), 10_000u32, 17_280u32));
+    let vault_id = {
+        let recovery_addresses: soroban_sdk::Vec<Address> = soroban_sdk::Vec::new(&env);
+        env.register(
+            Vault,
+            (
+                admin.clone(),
+                10_000u32,
+                17_280u32,
+                recovery_addresses,
+                0u32,
+                0u64,
+            ),
+        )
+    };
     let vault = RealVaultClient::new(&env, &vault_id);
 
     let sub_id = env.register(
