@@ -102,12 +102,22 @@ pub enum Error {
     /// The address accepting ownership is not the one the merchant proposed
     /// in `propose_merchant_owner` (#219).
     NotPendingMerchantOwner = 137,
+    /// The requested plan version does not exist.
+    PlanVersionNotFound = 138,
+    /// `create_plan` or `create_plans` was given more than
+    /// `MAX_ACCEPTED_TOKENS` accepted tokens (#234). Nothing is written.
+    TooManyAcceptedTokens = 139,
+    /// The requested plan template does not exist (#470).
+    TemplateNotFound = 140,
+    /// The next template ID cannot be represented: the counter is at
+    /// `u64::MAX` (#470). No template is written.
+    TemplateIdOverflow = 141,
     /// `soft_delete_plan` was given an empty reason or one longer than
     /// `MAX_TOMBSTONE_REASON_LEN` bytes (#218).
-    InvalidTombstoneReason = 138,
+    InvalidTombstoneReason = 142,
     /// `soft_delete_plan` was called for a plan that is already soft-deleted,
     /// or `set_plan_active(true)` tried to reactivate one (#218).
-    PlanSoftDeleted = 139,
+    PlanSoftDeleted = 143,
 }
 
 impl From<Error> for ErrorCode {

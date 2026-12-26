@@ -8,7 +8,7 @@ This page is the integration reference for the errors returned by the contracts 
 
 The Rust enums remain the source of truth: [plan-registry errors](../contracts/plan-registry/src/error.rs), [subscription errors](../contracts/subscription/src/error.rs), and [vault errors](../contracts/vault/src/error.rs). Error variants are append-only so existing client mappings remain stable.
 
-## Plan registry (101–139)
+## Plan registry (101–143)
 
 | Code | Variant | Returned when |
 | --- | --- | --- |
@@ -49,10 +49,13 @@ The Rust enums remain the source of truth: [plan-registry errors](../contracts/p
 | 135 | `InvalidSetupFee` | A setup fee is negative or would overflow when added to the plan's charge (#217). |
 | 136 | `MerchantOwnerProposalNotFound` | `accept_merchant_owner` was called without a pending catalogue-ownership proposal (#219). |
 | 137 | `NotPendingMerchantOwner` | The accepting address is not the proposed merchant owner (#219). |
-| 138 | `InvalidTombstoneReason` | `soft_delete_plan` was given an empty reason or one longer than `MAX_TOMBSTONE_REASON_LEN` bytes (#218). |
-| 139 | `PlanSoftDeleted` | `soft_delete_plan` was called for a plan that is already soft-deleted, or `set_plan_active(true)` tried to reactivate one (#218). |
+| 139 | `TooManyAcceptedTokens` | A plan lists more than `MAX_ACCEPTED_TOKENS` (10) accepted tokens; nothing is written (#234). |
+| 140 | `TemplateNotFound` | The requested plan template does not exist (#470). |
+| 141 | `TemplateIdOverflow` | The template ID counter is exhausted; no template is created (#470). |
+| 142 | `InvalidTombstoneReason` | `soft_delete_plan` was given an empty reason or one longer than `MAX_TOMBSTONE_REASON_LEN` bytes (#218). |
+| 143 | `PlanSoftDeleted` | `soft_delete_plan` was called for a plan that is already soft-deleted, or `set_plan_active(true)` tried to reactivate one (#218). |
 
-## Subscription (301–373)
+## Subscription (301–374)
 
 | Code | Variant | Returned when |
 | --- | --- | --- |
@@ -125,6 +128,7 @@ The Rust enums remain the source of truth: [plan-registry errors](../contracts/p
 | 371 | `FeeNotEffective` | The pending fee change has not reached its `effective_at` ledger. |
 | 372 | `NotYetActive` | `charge`, `charge_extra`, `flag_failed_charge` or `mark_past_due` ran before the mandate's `start_ledger` (#508). |
 | 373 | `PlanExpired` | A new subscription was rejected because the plan's expiry ledger has been reached (#479); existing mandates keep charging. |
+| 374 | `DuplicateSubscriber` | `subscribe_batch` was given the same subscriber more than once (#473). |
 
 ## Vault (201–235)
 
