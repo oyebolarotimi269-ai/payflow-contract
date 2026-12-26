@@ -1,5 +1,6 @@
 <h1 align="center">Payflow — Contracts</h1>
 
+
 <p align="center">
   <strong>Pull-based recurring payments for Stellar.</strong><br/>
   Soroban contracts that let a merchant charge a subscriber on a schedule,
@@ -166,6 +167,8 @@ The complete numeric error reference is in [`docs/ERRORS.md`](docs/ERRORS.md), i
 
 Detailed lifecycle guides:
 
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — the three contracts and the full subscribe → charge → settle sequence
+- [`docs/INTEGRATION_FEE_COLLECTOR.md`](docs/INTEGRATION_FEE_COLLECTOR.md) — how an external protocol receives, splits and claims a share of fees
 - [`docs/plan-changes.md`](docs/plan-changes.md) — plan upgrade proration, downgrade behaviour, and state transitions for `Subscription::upgrade`
 - [`docs/economic-terms-frozen.md`](docs/economic-terms-frozen.md) — which economic terms are snapshotted at subscribe time and which can change, with examples
 - [`docs/vault-reserves.md`](docs/vault-reserves.md) — per-mandate vault reserve lifecycle, reserve delta table, and expired vs. cancelled mandate behaviour
@@ -225,6 +228,14 @@ by Stellar Wallets Kit) set to **Testnet**.
 Settlement token: the native XLM Stellar Asset Contract
 (`CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`). The same ids, the admin and the ledger the suite was
 deployed at are in [`deployments/testnet.env`](deployments/testnet.env).
+
+## Testing networks
+
+See [TESTING_NETWORKS.md](docs/TESTING_NETWORKS.md) for guidance on testing on testnet vs Futurenet, including how to get Friendboard XLM, deploy contracts to each network, and run the full test suite.
+
+## Rustdoc
+
+[rustdoc](https://mmm-pay.github.io/payflow-contract/) is published to GitHub Pages on each tag via the `docs` workflow.
 
 ## Quick start
 
@@ -294,7 +305,11 @@ must authorize and submit with the Stellar SDK.
 
 CI builds and verifies the bindings on contract changes. Publishing a GitHub
 release publishes the matching version to npm; the repository needs an
-`NPM_TOKEN` secret. The manual **TypeScript bindings testnet smoke** workflow
+`NPM_TOKEN` secret. Every merge to `main` also publishes a prerelease,
+generated from that commit's contracts, as
+`@mmm-pay/payflow-contracts@0.0.0-nightly.<commit sha>` under the `nightly`
+dist-tag (`npm install @mmm-pay/payflow-contracts@nightly`), so `latest` stays
+on tagged releases. The manual **TypeScript bindings testnet smoke** workflow
 checks the live registry's `next_plan_id` read without a signing key.
 
 To regenerate and check the package locally after changing a contract:

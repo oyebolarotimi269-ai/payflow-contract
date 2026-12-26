@@ -321,6 +321,21 @@ fn plan_deleted_layout() {
 }
 
 #[test]
+fn plan_soft_deleted_layout() {
+    let env = Env::default();
+    snapshot(
+        &env,
+        "plan_soft_deleted",
+        super::PlanSoftDeleted::spec_xdr(),
+        &super::PlanSoftDeleted {
+            merchant: address(&env),
+            plan_id: 7,
+            reason: String::from_str(&env, "superseded by v2"),
+        },
+    );
+}
+
+#[test]
 fn plan_expiry_set_layout() {
     let env = Env::default();
     snapshot(
@@ -363,6 +378,69 @@ fn plan_metadata_updated_layout() {
             name_hash: Some(soroban_sdk::BytesN::from_array(&env, &[1; 32])),
             description_hash: Some(soroban_sdk::BytesN::from_array(&env, &[2; 32])),
             image_hash: None,
+        },
+    );
+}
+
+#[test]
+fn plan_trial_period_set_layout() {
+    let env = Env::default();
+    snapshot(
+        &env,
+        "plan_trial_period_set",
+        super::PlanTrialPeriodSet::spec_xdr(),
+        &super::PlanTrialPeriodSet {
+            merchant: address(&env),
+            plan_id: 7,
+            trial_period_secs: 604_800,
+        },
+    );
+}
+
+#[test]
+fn plan_setup_fee_set_layout() {
+    let env = Env::default();
+    snapshot(
+        &env,
+        "plan_setup_fee_set",
+        super::PlanSetupFeeSet::spec_xdr(),
+        &super::PlanSetupFeeSet {
+            merchant: address(&env),
+            plan_id: 7,
+            setup_fee: 2_500,
+        },
+    );
+}
+
+#[test]
+fn plan_max_subscribers_set_layout() {
+    let env = Env::default();
+    snapshot(
+        &env,
+        "plan_max_subscribers_set",
+        super::PlanMaxSubscribersSet::spec_xdr(),
+        &super::PlanMaxSubscribersSet {
+            merchant: address(&env),
+            plan_id: 7,
+            max_subscribers: 25,
+        },
+    );
+}
+
+#[test]
+fn plan_template_created_layout() {
+    let env = Env::default();
+    snapshot(
+        &env,
+        "plan_template_created",
+        super::PlanTemplateCreated::spec_xdr(),
+        &super::PlanTemplateCreated {
+            admin: address(&env),
+            template_id: 1,
+            name: soroban_sdk::String::from_str(&env, "Monthly"),
+            description: soroban_sdk::String::from_str(&env, "Billed every 30 days"),
+            period: 2_592_000,
+            keeper_bps: 50,
         },
     );
 }
